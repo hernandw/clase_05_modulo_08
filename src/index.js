@@ -1,5 +1,6 @@
 
 import exphbs from 'express-handlebars'
+import userRoutes from './routes/usersRoutes.js'
 import db from './config/db.js'
 import express from 'express'
 import path from 'path'
@@ -40,6 +41,9 @@ app.engine(
     extname: ".hbs",
   }),
 );
+
+//Rutas
+app.use('/', userRoutes)
 
 app.listen(PORT, ()=>{
   console.log(`🚀 Servidor activo en el puerto http://localhost:${PORT}`)
