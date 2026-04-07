@@ -6,6 +6,8 @@ router.get('/', authController.home) //carga la pagina principal
 
 router.post('/register', authController.register) //procesa el registro
 
+router.post('/login', authController.login)
+
 
 
 

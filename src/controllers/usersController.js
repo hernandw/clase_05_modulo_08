@@ -38,6 +38,37 @@ const authController = {
       });
     }
   },
+  login: async (req, res) => {
+    try {
+      const { email, password } = req.body;
+      // 1. validar que el usuario existe en la BBDD
+      const user = await User.findOne({ where: { email }, raw: true });
+      //Si no existe el usuario
+      if (!user) {
+        return res.render("resultado", {
+          mensaje: "Credenciales incorrectas",
+          esExito: false,
+        });
+      }
+      //Comparamos los password
+      const isMath = await bcrypt.compare(password, user.password);
+      if (isMath) {
+        res.render("resultado", {
+          mensaje: `¡Bienvenido al sistema ${user.email}! Tu contraseña es la correcta`,
+          esExito: true,
+        });
+      } else {
+        //contraseña equivocada
+        res.render("resultado", {
+          mensaje: "Credenciales incorrectas.",
+          esExito: false,
+        });
+      }
+    } catch (error) {
+      console.error(error);
+      res.status(500).send("Error interno del servidor");
+    }
+  },
 };
 
 export default authController;
